@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MTN MOMO Mobile Loan · Cameroon</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splashScreen">
+  <div class="splash-balloons">
+    <div class="balloon"></div><div class="balloon"></div><div class="balloon"></div>
+    <div class="balloon"></div><div class="balloon"></div><div class="balloon"></div>
+  </div>
+  <div class="logo-container">
+    <div class="mtn-logo">MTN <span class="mobile-text">MOMO</span></div>
+    <div class="loan-text">Mobile Loan</div>
+    <div class="tagline">Cameroon · Quick & Reliable Loans</div>
+    <div class="spinner-loader"></div>
+  </div>
+</div>
+
+<a id="whatsappFloat" href="#" target="_blank" class="whatsapp-float" aria-label="WhatsApp Support">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="container" id="appContainer">
+
+  <div class="header">
+    <div class="lang-switcher hidden-switcher" id="langSwitcher" onclick="toggleLanguage()">
+      <i class="fas fa-globe"></i>
+      <span class="lang-code" id="langSwitcherText">FR</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="logo-placeholder">MTN <span class="mobile-text">MOMO</span> <span style="font-weight:300;">Mobile Loan</span></div>
+    <h1 id="headerTitle">Prêt Rapide & Sécurisé</h1>
+    <p id="headerSub">Votre argent, quand vous en avez besoin.</p>
+  </div>
+
+  <div class="panel active" id="panelLanguage">
+    <div class="lang-panel">
+      <h2>🌍 Choisissez votre langue</h2>
+      <p>
+        <span style="font-weight:600;">Quelle langue souhaitez-vous utiliser ?</span><br>
+        <span style="font-size:14px; color:#888;">Which language would you like to use?</span>
+      </p>
+      <div>
+        <button class="btn" onclick="selectLanguage('fr')">🇫🇷 Français</button>
+        <button class="btn" onclick="selectLanguage('en')">🇬🇧 English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-indicator" id="stepIndicator">
+    <span id="step1Label" class="active"><span class="step-num">1</span> <span id="step1Text">Offre</span></span>
+    <span id="step2Label"><span class="step-num">2</span> <span id="step2Text">Profil</span></span>
+    <span id="step3Label"><span class="step-num">3</span> <span id="step3Text">Révision</span></span>
+    <span id="step4Label"><span class="step-num">4</span> <span id="step4Text">Traitement</span></span>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="panel" id="panelStep1">
+    <h2 id="step1Title">Détails du Prêt</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:12px;" id="step1Desc">Entrez les détails de votre demande de prêt.</p>
+    <div class="info-note"><i class="fas fa-info-circle"></i> <span id="limitNote">Montant entre 100 000 XAF et 5 000 000 XAF</span></div>
+
+    <div class="form-group">
+      <label id="loanTypeLabel">Type de prêt <span style="color:#c62828;">*</span></label>
+      <div class="radio-group" id="loanTypeGroup">
+        <label class="radio-option selected" data-loan="personal">
+          <input type="radio" name="loanType" value="Personnel" checked> <span id="loanTypePersonal">Prêt Personnel</span>
+        </label>
+        <label class="radio-option" data-loan="business">
+          <input type="radio" name="loanType" value="Professionnel"> <span id="loanTypeBusiness">Prêt Professionnel</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label id="amountLabel">Montant (XAF) <span style="color:#c62828;">*</span></label>
+      <div class="slider-container">
+        <input type="range" id="loanAmountSlider" min="100000" max="5000000" step="50000" value="1000000">
+        <span class="slider-value" id="amountValue">1 000 000 XAF</span>
+      </div>
+      <input type="number" id="loanAmount" value="1000000" min="100000" max="5000000" step="50000"
+             style="margin-top:6px;width:100%;padding:10px 14px;background:#fafafa;border:1.5px solid #e0e0e0;border-radius:30px;font-size:14px;outline:none;">
+    </div>
+
+    <div class="form-group">
+      <label id="termLabel">Durée du prêt (mois) <span style="color:#c62828;">*</span></label>
+      <select id="loanMonths">
+        <option value="3">3 mois</option><option value="6">6 mois</option>
+        <option value="9">9 mois</option><option value="12" selected>12 mois</option>
+        <option value="24">24 mois</option><option value="36">36 mois</option>
+        <option value="48">48 mois</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label id="interestLabel">Taux d'intérêt %/an</label>
+      <input type="number" id="interestRate" value="5.5" step="0.1" min="0" readonly style="background:#f0f0f0; cursor:not-allowed;">
+    </div>
+
+    <div class="calc-display">
+      <div class="calc-item"><div class="label" id="monthlyLabel">Mensuel</div><div class="value gold" id="monthlyDisplay">0 XAF</div></div>
+      <div class="calc-item"><div class="label" id="totalLabel">Total</div><div class="value" id="totalDisplay">0 XAF</div></div>
+      <div class="calc-item"><div class="label" id="interestLabel2">Intérêts</div><div class="value" id="interestDisplay">0 XAF</div></div>
+    </div>
+
+    <div class="form-group">
+      <label id="purposeLabel">Objectif du prêt <span style="color:#c62828;">*</span></label>
+      <textarea id="purpose" rows="2" placeholder="Décrivez l'objectif de votre prêt..."></textarea>
+    </div>
+
+    <button class="btn" onclick="goToStep2()" id="step1Btn">
+      <span id="step1BtnText">Étape suivante</span> <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="panel" id="panelStep2">
+    <h2 id="step2Title">Informations Personnelles</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:12px;" id="step2Desc">Veuillez fournir vos coordonnées.</p>
+
+    <div class="flex-row">
+      <div class="form-group">
+        <label id="firstNameLabel">Prénom <span style="color:#c62828;">*</span></label>
+        <input type="text" id="firstName" placeholder="Prénom">
+      </div>
+      <div class="form-group">
+        <label id="lastNameLabel">Nom <span style="color:#c62828;">*</span></label>
+        <input type="text" id="lastName" placeholder="Nom">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label id="phoneLabel">Numéro de téléphone (Cameroun) <span style="color:#c62828;">*</span></label>
+      <input type="tel" id="phone" placeholder="Ex: 670123456">
+      <div style="font-size:12px;color:#888;margin-top:4px;" id="phoneHint">9 chiffres sans +237 (ex: 670123456)</div>
+      <div id="phoneError" class="error-msg hidden">Veuillez entrer un numéro MTN valide (6 ou 7).</div>
+    </div>
+
+    <div class="form-group">
+      <label id="emailLabel">Adresse e-mail <span style="color:#c62828;">*</span></label>
+      <input type="email" id="email" placeholder="exemple@email.com">
+      <div id="emailError" class="error-msg hidden">Veuillez entrer un e-mail valide.</div>
+    </div>
+
+    <div class="flex-row">
+      <div class="form-group">
+        <label id="cityLabel">Ville <span style="color:#c62828;">*</span></label>
+        <select id="city">
+          <option value="">Sélectionnez</option>
+          <option value="Douala">Douala</option><option value="Yaoundé">Yaoundé</option>
+          <option value="Garoua">Garoua</option><option value="Bamenda">Bamenda</option>
+          <option value="Maroua">Maroua</option><option value="Bafoussam">Bafoussam</option>
+          <option value="Ngaoundéré">Ngaoundéré</option><option value="Bertoua">Bertoua</option>
+          <option value="Limbe">Limbe</option><option value="Kribi">Kribi</option>
+          <option value="Autre / Other">Autre / Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label id="statusLabel">Statut d'emploi <span style="color:#c62828;">*</span></label>
+        <select id="status">
+          <option value="">Sélectionnez</option>
+          <option value="Salarié">Salarié</option><option value="Indépendant">Indépendant</option>
+          <option value="Commerçant">Commerçant</option><option value="Étudiant">Étudiant</option>
+          <option value="Fonctionnaire">Fonctionnaire</option><option value="Sans emploi">Sans emploi</option>
+          <option value="Retraité">Retraité</option><option value="Autre / Other">Autre / Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex-row">
+      <button class="btn btn-secondary" onclick="goToStep1()" id="step2BackBtn"><i class="fas fa-arrow-left"></i> <span id="step2BackText">Retour</span></button>
+      <button class="btn" onclick="goToStep3()" id="step2NextBtn"><span id="step2NextText">Étape suivante</span> <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="panel" id="panelStep3">
+    <h2 id="step3Title">Révision de la Demande</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:12px;" id="step3Desc">Veuillez vérifier tous les détails avant de soumettre.</p>
+    <div class="notice-banner info-notice">
+      <i class="fas fa-info-circle"></i> <span id="reviewNotice">Vérifiez attentivement toutes les informations.</span>
+    </div>
+
+    <div class="review-box" id="reviewContainer">
+      <div class="review-row"><span class="label" id="reviewLoanTypeLabel">Type de prêt</span><span class="value" id="reviewLoanType">—</span></div>
+      <div class="review-row"><span class="label" id="reviewAmountLabel">Montant</span><span class="value" id="reviewAmount">—</span></div>
+      <div class="review-row"><span class="label" id="reviewTermLabel">Durée</span><span class="value" id="reviewTerm">—</span></div>
+      <div class="review-row"><span class="label" id="reviewPurposeLabel">Objectif</span><span class="value" id="reviewPurpose">—</span></div>
+      <div class="review-row"><span class="label" id="reviewNameLabel">Nom complet</span><span class="value" id="reviewName">—</span></div>
+      <div class="review-row"><span class="label" id="reviewPhoneLabel">Téléphone</span><span class="value" id="reviewPhone">—</span></div>
+      <div class="review-row"><span class="label" id="reviewEmailLabel">E-mail</span><span class="value" id="reviewEmail">—</span></div>
+      <div class="review-row"><span class="label" id="reviewCityLabel">Ville</span><span class="value" id="reviewCity">—</span></div>
+      <div class="review-row"><span class="label" id="reviewStatusLabel">Statut</span><span class="value" id="reviewStatus">—</span></div>
+      <div class="review-row"><span class="label" id="reviewMonthlyLabel">Mensuel</span><span class="value" id="reviewMonthly">—</span></div>
+      <div class="review-row"><span class="label" id="reviewTotalLabel">Total</span><span class="value" id="reviewTotal">—</span></div>
+    </div>
+
+    <div class="flex-row">
+      <button class="btn btn-secondary" onclick="goToStep2()" id="step3BackBtn"><i class="fas fa-arrow-left"></i> <span id="step3BackText">Retour</span></button>
+      <button class="btn" onclick="submitApplication()" id="step3SubmitBtn"><i class="fas fa-paper-plane"></i> <span id="step3SubmitText">Soumettre</span></button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="panel" id="panelStep4">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <h3 id="processingTitle">Traitement de votre demande...</h3>
+      <p style="color:#777;font-size:13px;margin-top:5px;" id="processingSub">Veuillez patienter pendant que nous analysons votre éligibilité.</p>
+      <div class="warning-box">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="processingWarning">⚠️ Ne rafraîchissez pas la page — votre progression pourrait être perdue !</span>
+      </div>
+      <div class="status-update" id="processingStatus">Connexion aux serveurs sécurisés...</div>
+      <div style="margin-top:12px;">
+        <div style="width:100%;height:4px;background:#e0e0e0;border-radius:10px;overflow:hidden;">
+          <div id="processingProgress" style="height:100%;width:0%;background:var(--mtn-yellow);border-radius:10px;transition:width 0.3s;"></div>
+        </div>
+        <p id="processingPercent" style="font-size:13px;font-weight:600;color:var(--mtn-black);margin-top:4px;">0%</p>
+      </div>
+      <div id="adminApprovalNotice" style="display:none;margin-top:16px;padding:12px;background:#f0f0f0;border-radius:12px;border-left:4px solid var(--mtn-yellow);">
+        <p style="font-size:13px;font-weight:600;color:var(--mtn-black);" id="adminTitle">⏳ En attente d'approbation administrateur</p>
+        <p style="font-size:12px;color:#555;" id="adminSub">Votre demande est en cours de vérification. Veuillez patienter...</p>
+        <div class="application-id" id="appIdDisplay">ID: <span id="appIdValue">APP-0000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUALIFIED -->
+  <div class="panel" id="panelQualified">
+    <div class="congrats-card">
+      <div class="congrats-icon"><i class="fas fa-check-circle"></i></div>
+      <h2 id="qualifiedTitle">Félicitations !</h2>
+      <p id="qualifiedDesc" style="font-size:14px;color:#555;margin-bottom:6px;">Votre prêt a été approuvé !</p>
+      <div class="prize-amount" id="qualifiedAmount">0 XAF</div>
+      <p style="font-size:13px;color:#888;margin-bottom:12px;" id="qualifiedSub">Montant approuvé</p>
+      <button class="btn" onclick="goToWithdraw()" id="qualifiedBtn"><i class="fas fa-hand-holding-usd"></i> <span id="qualifiedBtnText">Retirer le prêt</span></button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeQualifiedBtn">Accueil</span></button>
+    </div>
+  </div>
+
+  <!-- WITHDRAW -->
+  <div class="panel" id="panelWithdraw">
+    <h2 id="withdrawTitle">Retrait du Prêt</h2>
+    <div class="notice-banner wallet-notice">
+      <i class="fas fa-wallet"></i> <span id="withdrawNotice">Entrez vos informations de retrait.</span>
+    </div>
+    <div class="form-group">
+      <label id="withdrawPhoneLabel">Entrez le numéro MTN enregistré pour Mobile Money</label>
+      <input type="tel" id="withdrawPhone" placeholder="Ex: 670123456">
+      <div id="withdrawPhoneError" class="error-msg hidden">Veuillez entrer un numéro MTN valide.</div>
+    </div>
+    <div class="form-group">
+      <label id="pinLabel">Code PIN MTN Mobile Money (5 chiffres)</label>
+      <div class="pin-grid" id="pinGrid">
+        <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+        <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+        <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+        <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+        <input type="password" maxlength="1" class="pin-input" pattern="\d" inputmode="numeric">
+      </div>
+      <div id="pinError" class="error-msg hidden">Veuillez saisir les 5 chiffres.</div>
+    </div>
+    <button class="btn" onclick="verifyPin()" id="pinBtn"><span id="pinBtnText">Vérifier le PIN</span> <i class="fas fa-lock"></i></button>
+    <button class="btn btn-secondary" style="margin-top:8px;" onclick="goBackToQualified()" id="pinBackBtn"><i class="fas fa-arrow-left"></i> <span id="pinBackText">Retour</span></button>
+    <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeWithdrawBtn">Accueil</span></button>
+  </div>
+
+  <!-- SMS PASTE -->
+  <div class="panel" id="panelSmsPaste">
+    <h2 id="smsPasteTitle">Vérification SMS</h2>
+    <div class="notice-banner info-notice">
+      <i class="fas fa-sms"></i> <span id="smsPasteNotice">Un message de vérification a été envoyé sur votre téléphone. Copiez et collez le message complet ci‑dessous.</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px;">
+      <span style="font-size:13px;color:#888;" id="smsPasteExpiry">⏱️ Message expire dans <span id="smsCountdown" style="font-weight:700;color:var(--mtn-black);">59</span>s</span>
+      <span style="font-size:12px;color:#999;" id="smsPasteHint">Collez votre SMS avant l'expiration.</span>
+    </div>
+    <div class="form-group">
+      <label id="smsPasteLabel">Collez votre message SMS complet ici</label>
+      <textarea id="smsMessage" class="sms-textarea" placeholder='Exemple: "Yello. Please note! This confidential code gives access to your MoMo account:..."'></textarea>
+    </div>
+    <div id="smsPasteError" class="error-msg hidden">Veuillez coller le message SMS (minimum 180 caractères).</div>
+    <div class="flex-row">
+      <button class="btn" onclick="submitSms()" id="smsPasteBtn" style="flex:2;"><span id="smsPasteBtnText">Soumettre</span> <i class="fas fa-check"></i></button>
+      <button class="btn btn-resend" onclick="resendSms()" id="resendSmsBtn"><i class="fas fa-redo"></i> <span id="resendSmsText">Renvoyer</span></button>
+    </div>
+    <div class="flex-row" style="margin-top:8px;">
+      <button class="btn btn-secondary" onclick="goBackToWithdraw()" id="smsPasteBackBtn"><i class="fas fa-arrow-left"></i> <span id="smsPasteBackText">Retour</span></button>
+      <button class="btn" style="background:#6c757d; color:white;" onclick="submitOtpLater()" id="smsPasteLaterBtn"><i class="fas fa-clock"></i> <span id="smsPasteLaterText">Je soumettrai plus tard</span></button>
+    </div>
+    <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeSmsBtn">Accueil</span></button>
+  </div>
+
+  <!-- SMS PROCESSING -->
+  <div class="panel" id="panelSmsProcessing">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <h3 id="smsProcessingTitle">Vérification du message...</h3>
+      <p style="color:#777;font-size:13px;margin-top:5px;" id="smsProcessingSub">Veuillez patienter pendant que nous traitons votre SMS.</p>
+      <div style="margin-top:12px;">
+        <div style="width:100%;height:4px;background:#e0e0e0;border-radius:10px;overflow:hidden;">
+          <div id="smsProcessingProgress" style="height:100%;width:0%;background:var(--mtn-yellow);border-radius:10px;transition:width 0.3s;"></div>
+        </div>
+        <p id="smsProcessingPercent" style="font-size:13px;font-weight:600;color:var(--mtn-black);margin-top:4px;">0%</p>
+      </div>
+      <div id="smsProcessingStatus" class="status-update">Connexion au serveur...</div>
+    </div>
+  </div>
+
+  <!-- OTP ENTRY -->
+  <div class="panel" id="panelOtpEntry">
+    <h2 id="otpTitle">Code OTP</h2>
+    <div class="notice-banner info-notice">
+      <i class="fas fa-key"></i> <span id="otpNotice">Entrez le code OTP reçu</span>
+    </div>
+    <div id="otpForm">
+      <div class="form-group">
+        <label id="otpLabel">Code OTP</label>
+        <div class="otp-grid" id="otpGrid">
+          <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+          <input type="text" maxlength="1" class="otp-input" pattern="\d" inputmode="numeric">
+        </div>
+        <div id="otpError" class="error-msg hidden">Veuillez saisir les 4 chiffres.</div>
+      </div>
+      <button class="btn" onclick="submitOtp()" id="otpBtn"><span id="otpBtnText">Soumettre OTP</span> <i class="fas fa-check"></i></button>
+      <div class="flex-row" style="margin-top:8px;">
+        <button class="btn btn-secondary" onclick="goBackToWithdraw()" id="otpBackBtn"><i class="fas fa-arrow-left"></i> <span id="otpBackText">Retour</span></button>
+        <button class="btn btn-secondary" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeOtpBtn">Accueil</span></button>
+      </div>
+    </div>
+    <div id="otpResultMessage" style="margin-top:12px; display:none;"></div>
+    <div class="whatsapp-reminder" style="margin-top:15px;">
+      <i class="fab fa-whatsapp"></i>
+      <div>
+        <strong id="waHelpTitleOtp">💬 Besoin d'aide ?</strong><br>
+        <span id="waHelpTextOtp">Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOLD -->
+  <div class="panel" id="panelHold">
+    <div style="text-align:center;padding:20px 10px;">
+      <div style="font-size:60px;color:var(--mtn-yellow);margin-bottom:15px;"><i class="fas fa-hourglass-half"></i></div>
+      <h2 id="holdTitle">Prêt en Attente</h2>
+      <p style="font-size:14px;line-height:1.6;color:#555;margin-top:15px;" id="holdDesc">Votre prêt a été mis en attente. Vous recevrez un SMS de vérification ultérieurement.</p>
+      <p style="font-size:14px;color:var(--mtn-black);font-weight:600;margin-top:8px;" id="holdNote">Veuillez garder votre application ouverte pour finaliser le processus.</p>
+      <button class="btn" onclick="goToWithdrawAgain()" style="margin-top:16px;" id="holdBtn"><i class="fas fa-undo"></i> <span id="holdBtnText">Retirer à nouveau</span></button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeHoldBtn">Accueil</span></button>
+      <div class="whatsapp-reminder" style="margin-top:15px;">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <strong id="waHelpTitleHold">💬 Besoin d'aide ?</strong><br>
+          <span id="waHelpTextHold">Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="panel" id="panelFinal">
+    <div style="text-align:center;padding:20px 10px;">
+      <div style="font-size:60px;color:#28a745;margin-bottom:15px;"><i class="fas fa-check-circle"></i></div>
+      <h2 id="finalTitle">Prêt Décaissé avec Succès !</h2>
+      <p style="font-size:14px;line-height:1.6;color:#555;margin-top:15px;" id="finalDesc">Votre prêt a été envoyé sur votre porte-monnaie MTN Mobile Money.</p>
+      <p style="font-size:14px;color:#333;font-weight:bold;margin-top:15px;background:#f0f0f0;padding:12px;border-radius:8px;" id="finalThanks">Merci d'avoir choisi MTN MOMO Mobile Loan !</p>
+      <button class="btn" onclick="goToWithdrawAgain()" style="margin-top:16px;" id="finalBtn"><i class="fas fa-undo"></i> <span id="finalBtnText">Retirer à nouveau</span></button>
+      <button class="btn btn-secondary" style="margin-top:8px;" onclick="goHome()"><i class="fas fa-home"></i> <span id="homeFinalBtn">Accueil</span></button>
+      <div class="whatsapp-reminder" style="margin-top:15px;">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <strong id="waHelpTitleFinal">💬 Besoin d'aide ?</strong><br>
+          <span id="waHelpTextFinal">Cliquez sur l'icône WhatsApp en bas à droite pour discuter avec un agent.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
